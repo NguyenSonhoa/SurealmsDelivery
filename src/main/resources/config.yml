@@ -1,0 +1,547 @@
+delivery-interval-hours: 1
+leaderboard-gui:
+  title: "&f<shift:-8>꒴"
+  rows: 3 # Number of GUI rows (e.g., 3, 4, 5, 6)
+  player-info-item:
+    slot: 0
+    material: "PLAYER_HEAD"
+    item-model-key: "minecraft:cobblestone" # Example for 1.21.4+
+    display-name: "<#0099DB><!i>Your Information"
+    lore:
+      - "&7Your Rank: &f#{rank}"
+      - ""
+      - "&7Successful Deliveries: &a{completed}"
+      - "&7Failed Deliveries: &c{failed}"
+  top-player-item:
+    # Material for top player items (usually PLAYER_HEAD)
+    material: "PLAYER_HEAD"
+    item-model-key: "minecraft:cobblestone" # Example for 1.21.4+
+    display-name: "&6&lTop {rank} - &e{player_name}"
+    lore:
+      - ""
+      - "&7Successful Deliveries: &a{completed}"
+      - "&7Failed Deliveries: &c{failed}"
+  # List of slots for top players.
+  top-player-slots:
+    - {slot: 4, item-model-key: "minecraft:cobblestone"}
+    - {slot: 10, item-model-key: "minecraft:cobblestone"}
+    - {slot: 11, item-model-key: "minecraft:cobblestone"}
+    - {slot: 12, item-model-key: "minecraft:cobblestone"}
+    - {slot: 13, item-model-key: "minecraft:cobblestone"}
+    - {slot: 14, item-model-key: "minecraft:cobblestone"}
+    - {slot: 15, item-model-key: "minecraft:cobblestone"}
+    - {slot: 16, item-model-key: "minecraft:cobblestone"}
+  custom-buttons:
+    close-button:
+      slot: 8
+      material: "STICK"
+      custom-model-data: 1
+      display-name: "&fꘐ <#85CC16>Deliveries"
+      lore: []
+      actions:
+        - "[console] delivery open {player}"
+
+# GUI Configuration
+gui:
+  title: "&f<shift:-8>꒳"
+  # Slots for the deliveries in the GUI. Must have at least as many slots as max-deliveries-per-player.
+  slots: [10, 11, 12, 13, 14, 15, 16]
+  rows: 4
+  # Item appearance for available deliveries
+  available-item:
+    material: PAPER
+    custom-model-data: 1
+  # Item appearance for in-progress deliveries
+  in-progress-item:
+    material: PAPER
+    custom-model-data: 1411
+  # Lore added to a delivery when it's in-progress
+  in-progress-time-lore: "&f<#0099DB>Deadline for this order: &f{time}"
+  in-progress-lore:
+    - "&f<#0099DB>In Progress..."
+    - "&fꘐ <#85CC16>Click to deliver"
+    - "&fꐤ <#0099DB>To cancel order"
+  available-lore:
+    - "&fꘐ <#85CC16>Click to accept this order!"
+  player-info-item:
+    slot: 4
+    material: PLAYER_HEAD
+    item-model-key: "minecraft:cobblestone"
+    display-name: "<#0099DB><!i>Player Information"
+    lore:
+      - ""
+      - "&7Rank: {rank}"
+      - "&7Experience: {next_rank_xp}"
+      - "&7Total Delivered: {total_deliveries}"
+      - "&7Time until next order: {next_delivery_time}"
+  custom-buttons:
+    ender_chest_button:
+      slot: 17
+      material: STICK
+      custom-model-data: 1
+      display-name: "&fꘐ <#85CC16>Delivery Leaderboard"
+      lore: []
+      command: "deliveryadmin top %player%"
+      close-on-click: false
+
+max-deliveries-per-player: 7
+
+# List of possible orders.
+orders:
+  corn2_gold-delivery:
+    display-name: "&f꒵ <#0099DB><!i>Golden Corn Delivery"
+    lore:
+      - "&7Deliver 4 Golden Corn to Son."
+      - ''
+      - "&7Rewards:"
+      - "&f<#85CC16>- 25 Delivery XP"
+      - "&f<#85CC16>- 3 &fꕿ <#85CC16>Levels"
+      - "&f<#85CC16>- 45 &f꘎"
+    chance: 15.0
+    time-limit-seconds: 200
+    material: PAPER
+    custom-model-data: 1550
+    required-items:
+      - nexo-id: "corn_golden"
+        amount: 4
+    reward-commands:
+      - "tw trigger delivery %player%"
+      - "nexo give cubicite 45 %player%"
+      - "exp give %player% 3l"
+    xp-reward: 12
+    allow-duplicate: false
+  corn_gold-delivery:
+    display-name: "&f꒵ <#0099DB><!i>Golden Corn Delivery"
+    lore:
+      - "&7Deliver 2 Golden Corn to Clay."
+      - ''
+      - "&7Rewards:"
+      - "&f<#85CC16>- 12 Delivery XP"
+      - "&f<#85CC16>- 1 &fꕿ <#85CC16>Levels"
+      - "&f<#85CC16>- 25 &f꘎"
+    chance: 30.0
+    time-limit-seconds: 200
+    material: PAPER
+    custom-model-data: 1550
+    required-items:
+      - nexo-id: "corn_golden"
+        amount: 2
+    reward-commands:
+      - "tw trigger delivery %player%"
+      - "nexo give cubicite 25 %player%"
+      - "exp give %player% 1l"
+    xp-reward: 12
+    allow-duplicate: false
+  corn5-delivery:
+    display-name: "&f꒵ <#0099DB><!i>Corn Delivery"
+    lore:
+      - "&7Deliver 18 &fꑠ Corn&7 to pilot Valdon."
+      - ''
+      - "&7Rewards:"
+      - "&f<#85CC16>- 12 Delivery XP"
+      - "&f<#85CC16>- 1 &fꕿ <#85CC16>Levels"
+      - "&f<#85CC16>- 10 &f꘎"
+    chance: 80.0
+    time-limit-seconds: 200
+    material: PAPER
+    custom-model-data: 1550
+    required-items:
+      - nexo-id: "corn"
+        amount: 18
+    reward-commands:
+      - "tw trigger delivery %player%"
+      - "nexo give cubicite 8 %player%"
+      - "exp give %player% 1l"
+    xp-reward: 10
+    allow-duplicate: false
+  corn-delivery:
+    display-name: "&f꒵ <#0099DB><!i>Corn Delivery"
+    lore:
+      - "&7Deliver 16 &fꑠ Corn&7 to pilot Carlo."
+      - ''
+      - "&7Rewards:"
+      - "&f<#85CC16>- 10 Delivery XP"
+      - "&f<#85CC16>- 1 &fꕿ <#85CC16>Levels"
+      - "&f<#85CC16>- 8 &f꘎"
+    chance: 80.0
+    time-limit-seconds: 200
+    material: PAPER
+    custom-model-data: 1550
+    required-items:
+      - nexo-id: "corn"
+        amount: 16
+    reward-commands:
+      - "tw trigger delivery %player%"
+      - "nexo give cubicite 8 %player%"
+      - "exp give %player% 1l"
+    xp-reward: 10
+    allow-duplicate: false
+  corn3-delivery:
+    display-name: "&f꒵ <#0099DB><!i>Corn Delivery"
+    lore:
+      - "&7Deliver 20 &7&fꑠ Corn&7 to Louis."
+      - ''
+      - "&7Rewards:"
+      - "&f<#85CC16>- 12 Delivery XP"
+      - "&f<#85CC16>- 1 &fꕿ <#85CC16>Levels"
+      - "&f<#85CC16>- 10 &f꘎"
+    chance: 80.0
+    time-limit-seconds: 200
+    material: PAPER
+    custom-model-data: 1550
+    required-items:
+      - nexo-id: "corn"
+        amount: 20
+    reward-commands:
+      - "tw trigger delivery %player%"
+      - "nexo give cubicite 10 %player%"
+      - "exp give %player% 1l"
+    xp-reward: 12
+    allow-duplicate: false
+  corn2-delivery:
+    display-name: "&f꒵ <#0099DB><!i>Corn Delivery"
+    lore:
+      - "&7Deliver 32 &fꑠ Corn&7 to Martin."
+      - ''
+      - "&7Rewards:"
+      - "&f<#85CC16>- 13 Delivery XP"
+      - "&f<#85CC16>- 12 &fꕿ <#85CC16>Levels"
+      - "&f<#85CC16>- 15 &f꘎"
+    chance: 80.0
+    time-limit-seconds: 200
+    material: PAPER
+    custom-model-data: 1550
+    required-items:
+      - nexo-id: "corn"
+        amount: 32
+    reward-commands:
+      - "tw trigger delivery %player%"
+      - "nexo give cubicite 15 %player%"
+      - "exp give %player% 2l"
+    xp-reward: 13
+    allow-duplicate: false
+  pine_corn-delivery:
+    display-name: "&f꒵ <#0099DB><!i>Deliver Corn, Pineapple"
+    lore:
+      - "&7Deliver 20 &fꑠ Corn&7, 16 Pineapple to Paula."
+      - ''
+      - "&7Rewards:"
+      - "&f<#85CC16>- 20 Delivery XP"
+      - "&f<#85CC16>- 20 &f꘎"
+    chance: 80.0
+    time-limit-seconds: 300
+    material: PAPER
+    custom-model-data: 1550
+    required-items:
+      - nexo-id: "corn"
+        amount: 20
+      - nexo-id: "pineapple"
+        amount: 16
+    reward-commands:
+      - "tw trigger delivery %player%"
+      - "nexo give cubicite 20 %player%"
+    xp-reward: 20
+    allow-duplicate: false
+  pine_corn4-delivery:
+    display-name: "&f꒵ <#0099DB><!i>Deliver Corn, Pineapple"
+    lore:
+      - "&7Deliver 12 &fꑠ Corn&7, 30 Pineapple to Bevo."
+      - ''
+      - "&7Rewards:"
+      - "&f<#85CC16>- 18 Delivery XP"
+      - "&f<#85CC16>- 17 &f꘎"
+    chance: 75.0
+    time-limit-seconds: 300
+    material: PAPER
+    custom-model-data: 1550
+    required-items:
+      - nexo-id: "corn"
+        amount: 12
+      - nexo-id: "pineapple"
+        amount: 30
+    reward-commands:
+      - "tw trigger delivery %player%"
+      - "nexo give cubicite 17 %player%"
+    xp-reward: 18
+    allow-duplicate: false
+  pine4-delivery:
+    display-name: "&f꒵ <#0099DB><!i>Pineapple"
+    lore:
+      - "&7Deliver 43 Pineapple to Clay."
+      - ''
+      - "&7Rewards:"
+      - "&f<#85CC16>- 20 Delivery XP"
+      - "&f<#85CC16>- 15 &f꘎"
+    chance: 40.0
+    time-limit-seconds: 300
+    material: PAPER
+    custom-model-data: 1550
+    required-items:
+      - nexo-id: "pineapple"
+        amount: 43
+    reward-commands:
+      - "tw trigger delivery %player%"
+      - "nexo give cubicite 15 %player%"
+    xp-reward: 20
+    allow-duplicate: false
+  pine_gold-delivery:
+    display-name: "&f꒵ <#0099DB><!i>Golden Pineapple"
+    lore:
+      - "&7Deliver 2 Golden Pineapple to Jamal."
+      - ''
+      - "&7Rewards:"
+      - "&f<#85CC16>- 15 Delivery XP"
+      - "&f<#85CC16>- 27 &f꘎"
+    chance: 20.0
+    time-limit-seconds: 300
+    material: PAPER
+    custom-model-data: 1550
+    required-items:
+      - nexo-id: "pineapple_golden"
+        amount: 2
+    reward-commands:
+      - "tw trigger delivery %player%"
+      - "nexo give cubicite 27 %player%"
+    xp-reward: 15
+    allow-duplicate: false
+  pine_gold2-delivery:
+    display-name: "&f꒵ <#0099DB><!i>Golden Pineapple"
+    lore:
+      - "&7Deliver 7 Golden Pineapple to Violetta."
+      - ''
+      - "&7Rewards:"
+      - "&f<#85CC16>- 30 Delivery XP"
+      - "&f<#85CC16>- 45 &f꘎"
+    chance: 10.0
+    time-limit-seconds: 300
+    material: PAPER
+    custom-model-data: 1550
+    required-items:
+      - nexo-id: "pineapple_golden"
+        amount: 7
+    reward-commands:
+      - "tw trigger delivery %player%"
+      - "nexo give cubicite 45 %player%"
+    xp-reward: 30
+    allow-duplicate: false
+  apple-delivery:
+    display-name: "&f꒵ <#0099DB><!i>Apple Delivery"
+    lore:
+      - "&7Deliver 12 Apples to Paula."
+      - ''
+      - "&7Rewards:"
+      - "&f<#85CC16>- 8 Delivery XP"
+      - "&f<#85CC16>- 6 &f꘎"
+    chance: 80.0
+    time-limit-seconds: 120
+    material: PAPER
+    custom-model-data: 1550
+    required-items:
+      - material: APPLE
+        amount: 12
+    reward-commands:
+      - "tw trigger delivery %player%"
+      - "nexo give cubicite 6 %player%"
+    xp-reward: 6
+    allow-duplicate: false
+  iron_raw-delivery:
+    display-name: "&f꒵ <#0099DB><!i>Iron Delivery"
+    lore:
+      - "&7Deliver 32 Raw Iron to Andy Ayala."
+      - ''
+      - "&7Rewards:"
+      - "&f<#85CC16>- 12 Delivery XP"
+      - "&f<#85CC16>- 10 &f꘎"
+      - "&f<#85CC16>- 1 Diamond"
+    chance: 80.0
+    time-limit-seconds: 160
+    material: PAPER
+    custom-model-data: 1551
+    required-items:
+      - material: RAW_IRON
+        amount: 32
+    reward-commands:
+      - "tw trigger delivery %player%"
+      - "give %player% diamond 1"
+      - "nexo give cubicite 10 %player%"
+    xp-reward: 12
+    allow-duplicate: false
+  stone-delivery:
+    display-name: "&f꒵ <#0099DB><!i>Cobblestone Delivery"
+    lore:
+      - "&7Deliver 75 Cobblestone to Shane."
+      - ''
+      - "&7Rewards:"
+      - "&f<#85CC16>- 12 Delivery XP"
+      - "&f<#85CC16>- 10 &f꘎"
+      - "&f<#85CC16>- 32 Chiseled Diorite Bricks"
+    chance: 80.0
+    time-limit-seconds: 160
+    material: PAPER
+    custom-model-data: 1551
+    required-items:
+      - material: COBBLESTONE
+        amount: 75
+    reward-commands:
+      - "tw trigger delivery %player%"
+      - "nexo give cubicite 10 %player%"
+      - "nexo give chiseled_diorite 32 %player%"
+    xp-reward: 12
+    allow-duplicate: false
+  nexo-sword-delivery:
+    display-name: "&f꒵ <#0099DB><!i>Corn Delivery"
+    lore:
+      - "&7Deliver 150 &fꑠ Corn&7 to Jacko."
+      - ''
+      - "&7Required Rank: &f꒮"
+      - "&7Rewards:"
+      - "&f<#85CC16>- 40 Delivery XP"
+      - "&f<#85CC16>- 40 &f꘎"
+    required-rank: "c"
+    chance: 60.0
+    time-limit-seconds: 500
+    material: PAPER
+    custom-model-data: 1550
+    required-items:
+      - nexo-id: "corn"
+        amount: 150
+    reward-commands:
+      - "tw trigger delivery %player%"
+      - "nexo give cubicite 40 %player%"
+    xp-reward: 35
+    allow-duplicate: false
+  pine_corn1_c-delivery:
+    display-name: "&f꒵ <#0099DB><!i>Deliver Corn, Pineapple"
+    lore:
+      - "&7Deliver 64 &fꑠ Corn&7, 80 Pineapple to Abram."
+      - ''
+      - "&7Required Rank: &f꒮"
+      - "&7Rewards:"
+      - "&f<#85CC16>- 35 Delivery XP"
+      - "&f<#85CC16>- 35 &f꘎"
+    required-rank: "c"
+    chance: 60.0
+    time-limit-seconds: 500
+    material: PAPER
+    custom-model-data: 1550
+    required-items:
+      - nexo-id: "corn"
+        amount: 64
+      - nexo-id: "pineapple"
+        amount: 80
+    reward-commands:
+      - "tw trigger delivery %player%"
+      - "nexo give cubicite 35 %player%"
+    xp-reward: 35
+    allow-duplicate: false
+  pine_corn2_c-delivery:
+    display-name: "&f꒵ <#0099DB><!i>Deliver Corn, Pineapple"
+    lore:
+      - "&7Deliver 32 &fꑠ Corn&7, 55 Pineapple to Ribston."
+      - ''
+      - "&7Required Rank: &f꒮"
+      - "&7Rewards:"
+      - "&f<#85CC16>- 20 Delivery XP"
+      - "&f<#85CC16>- 28 &f꘎"
+    required-rank: "c"
+    chance: 60.0
+    time-limit-seconds: 500
+    material: PAPER
+    custom-model-data: 1550
+    required-items:
+      - nexo-id: "corn"
+        amount: 32
+      - nexo-id: "pineapple"
+        amount: 55
+    reward-commands:
+      - "tw trigger delivery %player%"
+      - "nexo give cubicite 28 %player%"
+    xp-reward: 20
+    allow-duplicate: false
+  pine_c-delivery:
+    display-name: "&f꒵ <#0099DB><!i>Pineapple"
+    lore:
+      - "&7Deliver 125 Pineapple to Captain Walrus."
+      - ''
+      - "&7Required Rank: &f꒮"
+      - "&7Rewards:"
+      - "&f<#85CC16>- 30 Delivery XP"
+      - "&f<#85CC16>- 40 &f꘎"
+    required-rank: "c"
+    chance: 60.0
+    time-limit-seconds: 500
+    material: PAPER
+    custom-model-data: 1550
+    required-items:
+      - nexo-id: "pineapple"
+        amount: 125
+    reward-commands:
+      - "tw trigger delivery %player%"
+      - "nexo give cubicite 40 %player%"
+    xp-reward: 30
+    allow-duplicate: false
+
+rankingSystem:
+  ranks:
+    s:
+      required-xp: 50000
+      display-name: "&f꒮"
+    a:
+      required-xp: 30000
+      display-name: "&f꒮"
+    b:
+      required-xp: 4000
+      display-name: "&f꒯"
+    c:
+      required-xp: 800
+      display-name: "&f꒮"
+    d:
+      required-xp: 600
+      display-name: "&f꒭"
+    e:
+      required-xp: 200
+      display-name: "&f꒬"
+    f:
+      required-xp: 0
+      display-name: "&f꒫"
+
+messages:
+  order-not-found: "&fꕫ <#DC2625>This order was not found."
+  order-not-available: "&fꕫ <#DC2625>This order is currently unavailable."
+  not-enough-items: "&fꕫ <#DC2625>You do not have enough items to deliver this."
+  order-completed: "&fꕩ <#85CC16>You have completed the order!"
+  order-failed: "&cThe order has failed."
+  order-cooldown: "&cThis order is currently on cooldown."
+  not-high-enough-rank: "&cYour rank is not high enough to accept this order."
+  gui-title: "&6&lDeliveries"
+  player-info-item-name: "&bPlayer Information"
+  no-orders-available: "&7No orders currently available."
+  order-item-name: "&fOrder: &b{order_name}"
+  order-item-lore-available:
+    - "&aClick to accept this order."
+  order-item-lore-unavailable:
+    - "&cThis order is currently unavailable."
+  order-item-lore-completed:
+    - "&aCompleted."
+  order-cancelled: "&fꕫ <#DC2625>Order has been cancelled!"
+  orderExpired: "&fꕫ <#DC2625>This order has run out of time!"
+  already-have-order: "&fꕫ <#DC2625>You already have an order in progress."
+  delivery-no-rank: "&fꕫ <#DC2625>This order requires rank {rank} or higher!"
+
+sounds:
+  order-completed:
+    sound: sfx.badge_unlocked
+    volume: 1.0
+    pitch: 1.0
+  order-failed:
+    sound: sfx.ui.journalupdate
+    volume: 1.0
+    pitch: 1.0
+  order-accepted:
+    sound: sfx.ui.journalupdate
+    volume: 1.0
+    pitch: 1.0
+  order-cancelled:
+    sound: sfx.ui.journalupdate
+    volume: 1.0
+    pitch: 1.0

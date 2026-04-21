@@ -1,0 +1,13 @@
+name: SurealmsDelivery
+version: '1.0'
+main: me.sanenuyan.surealmDelivery.SurealmDelivery
+author: Sanenuyan
+api-version: '1.21'
+commands:
+  delivery:
+    description: Opens the delivery GUI.
+    usage: /delivery
+  deliveryadmin:
+    description: delivery admin.
+    usage: /deliveryadmin
+softdepend: [Nexo, MMOItems]
